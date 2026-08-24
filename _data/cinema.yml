@@ -810,6 +810,14 @@ films:
   note: A banker serving life for a murder he did not commit spends twenty years being
     remarkably patient about it.
 
+- slug: the-shining
+  title: The Shining
+  year: 1980
+  director: Stanley Kubrick
+  strand: dread
+  note: A writer takes a winter caretaking job at an empty mountain hotel, and the
+    hotel turns out to have its own plans for his family.
+
 - slug: shutter-island
   title: Shutter Island
   year: 2010
