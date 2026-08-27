@@ -1469,20 +1469,28 @@ img+br+small {
   background: none;
 }
 
+/* Four across. This was inline-block items at width 24%, but that
+   percentage resolved against a shrink-to-fit parent, so every item
+   measured 0 wide and the whole block read as empty. Grid gives the
+   columns a real width to divide, the same fix the 768px rules use. */
 .recent-list {
   font-size: .75em;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
 }
 
 .recent-item {
-  display: inline-block;
+  display: block;
+  min-width: 0;
 }
 
 .recent-item-img {
   position: relative;
-  display: inline-block;
-  width: 24%;
+  display: block;
+  width: 100%;
   height: 120px;
-  margin: .25%;
+  margin: 0;
   background-size: cover;
   background-position: center;
   border-radius: 6px;
@@ -1523,6 +1531,25 @@ img+br+small {
 
 .recent-item:hover .recent-item-title {
   background-color: rgba(4, 4, 12, .8);
+}
+
+/* This block sits inside .post-body, so the article paragraph rule was
+   styling the read-time <p> at 1.2rem/1.85 and pushing the overlay 66px
+   taller than the card it sits in. Pin it back to the caption scale. */
+.recent-box .recent-item-title p {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.4;
+  color: inherit;
+}
+
+/* Long titles get two lines, then ellipsis, so no card overflows. */
+.recent-box .recent-item-title > span:first-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Newsletter */
