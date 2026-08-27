@@ -186,6 +186,14 @@ films:
   note: Two boys grow up in the same Rio favela, one picks up a camera and the other
     picks up a gun.
 
+- slug: a-clockwork-orange
+  title: A Clockwork Orange
+  year: 1971
+  director: Stanley Kubrick
+  strand: mind
+  note: A gleeful young thug is caught and handed to a state programme that promises
+    to cure him of the will to choose.
+
 - slug: dallas-buyers-club
   title: Dallas Buyers Club
   year: 2013
@@ -209,6 +217,15 @@ films:
   strand: power
   note: Gotham's protector comes back broken to face a city that has decided it no
     longer wants saving.
+
+- slug: dear-zindagi
+  title: Dear Zindagi
+  year: 2016
+  director: Gauri Shinde
+  strand: longing
+  note: A young cinematographer who cannot sleep or stay in a relationship starts
+    seeing an unhurried therapist in Goa, and the conversation goes further back than
+    she expects.
 
 - slug: decision-to-leave
   title: Decision to Leave
@@ -674,6 +691,15 @@ films:
   note: A poor family talks its way into every job in a rich household, until the basement
     answers back.
 
+- slug: piku
+  title: Piku
+  year: 2015
+  director: Shoojit Sircar
+  strand: longing
+  note: An architect runs her whole life around a hypochondriac father, and a drive
+    from Delhi to Kolkata puts the two of them in one car with the man behind the
+    wheel.
+
 - slug: portrait-of-a-lady-on-fire
   title: Portrait of a Lady on Fire
   year: 2019
@@ -1058,3 +1084,11 @@ series:
   strand: witness
   note: The rise of Pablo Escobar, told alongside the two DEA agents who spend a decade
     failing to catch him.
+
+- slug: rick-and-morty
+  title: Rick and Morty
+  years: '2013 to present'
+  creator: Justin Roiland and Dan Harmon
+  strand: mind
+  note: An alcoholic genius drags his anxious grandson across dimensions, and every
+    adventure quietly argues that none of it means anything.
