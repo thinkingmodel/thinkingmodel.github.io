@@ -109,7 +109,15 @@ permalink: /research.html
                     {% endif %}
                     {% endif %}
 
-                    {% if (paper.link == blank or paper.link == "") and (paper.arxiv == blank or paper.arxiv == "") %}
+                    {% comment %} Interactive project page, when a paper has one {% endcomment %}
+                    {% if paper.project_page and paper.project_page != "" %}
+                    <a href="{{ paper.project_page }}" target="_blank" rel="noopener noreferrer"
+                        class="paper-card__action paper-card__action--project"><span>Project Page ↗</span></a>
+                    {% endif %}
+
+                    {% comment %} `blank` already covers both nil and "", and Liquid ignores
+                    parentheses, so chaining plain `and` keeps this parseable. {% endcomment %}
+                    {% if paper.link == blank and paper.arxiv == blank and paper.project_page == blank %}
                     <span class="paper-card__action paper-card__action--disabled">Link coming soon</span>
                     {% endif %}
 

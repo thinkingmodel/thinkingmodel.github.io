@@ -5035,6 +5035,25 @@ tweet a {
   border-color: rgba(45, 212, 191, 0.6) !important;
 }
 
+/* Interactive project page button (gold accent).
+   Sits third in the action row, after the paper and arXiv links, and carries
+   the quasar accent so a paper with a full project site reads as the richer
+   destination without shouting over the primary "Read" action. */
+.paper-card__action--project {
+  border-color: rgba(251, 191, 36, 0.3);
+  color: var(--quasar);
+}
+
+.paper-card__action--project::before {
+  background: var(--quasar);
+}
+
+.paper-card__action--project:hover {
+  color: var(--void);
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.16);
+}
+
 /* Disabled / link coming soon */
 .paper-card__action--disabled {
   opacity: 0.35;

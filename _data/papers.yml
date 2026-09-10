@@ -142,6 +142,7 @@ papers:
   domain_color: '#f472b6'
   link: https://arxiv.org/abs/2603.16410
   arxiv: https://arxiv.org/abs/2603.16410
+  project_page: https://abhinavthorat.github.io/plottwist/
   image_path: /assets/research/images/plot-twist.png
   curiosity_hook: What if a compact model could write plots that move you, not by
     knowing more, but by first learning the difference between a story that grips
