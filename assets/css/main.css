@@ -5421,6 +5421,10 @@ tweet a {
     animation: none;
   }
 
+  .planet-icon {
+    animation: none;
+  }
+
   .solar-planet-label {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
@@ -5518,6 +5522,143 @@ tweet a {
 
 .solar-planet--saturn .solar-deco-card {
   z-index: 60;
+}
+
+.solar-planet--saturn[data-count] {
+  width: 50px;
+  height: 50px;
+}
+
+/* ── Topic emblems: drawn on the surface, counter-rotated so they stay upright ── */
+.planet-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--pc) 25%, white);
+  animation: solar-spin-ccw var(--spin-dur, 20s) linear infinite;
+}
+
+.planet-icon svg {
+  width: 66%;
+  height: 66%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 1.5px rgba(10, 6, 30, 0.9));
+}
+
+.solar-planet:hover .planet-icon {
+  animation-play-state: paused;
+}
+
+/* ── Exoplanet surfaces, one per world's defining trait ── */
+.planet--ocean::after,
+.planet--eyeball::after,
+.planet--earthlike::after,
+.planet--split::after,
+.planet--lava::after {
+  display: none;
+}
+
+/* Kepler-22b: a possible ocean world under swirling cloud */
+.planet--ocean {
+  background:
+    radial-gradient(ellipse 42% 10% at 42% 34%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(ellipse 36% 9% at 60% 60%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(ellipse 24% 7% at 34% 76%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(circle at 28% 72%, #c4e6ff 0%, #3d8ed4 40%, #0b2a58 100%);
+}
+
+/* TRAPPIST-1e: tidally locked "eyeball", a sunward sea ringed by ice and a frozen night */
+.planet--eyeball {
+  background: radial-gradient(circle at 36% 62%,
+      #3fb3a0 0%, #2f8f86 13%, #e9f4f2 21%, #b9cfd8 36%,
+      #6f7f95 54%, #26303f 74%, #0c1018 100%);
+}
+
+/* HD 189733 b: cobalt giant with sideways streaks of glass rain */
+.planet--glass {
+  background:
+    repeating-linear-gradient(-14deg,
+      transparent 0 4px, rgba(210, 235, 255, 0.28) 4px 5px),
+    radial-gradient(circle at 28% 72%, #a6d4ff 0%, #2a63d8 45%, #0a1854 100%);
+}
+
+/* WASP-12b: stretched into an egg, shedding a tail of gas toward its star */
+.planet--egg {
+  animation: none;
+  background: radial-gradient(ellipse at 78% 50%,
+      #fff1c4 0%, #ff9a4a 30%, #c23a1c 70%, #4a0e08 100%);
+}
+
+.planet--egg[data-count] {
+  width: 42px;
+  height: 29px;
+}
+
+.planet--egg::after {
+  top: 30%;
+  left: auto;
+  right: 82%;
+  width: 95%;
+  height: 40%;
+  background: linear-gradient(to left,
+      rgba(255, 150, 70, 0.75), rgba(255, 110, 50, 0.25) 55%, transparent);
+}
+
+/* Proxima Centauri b: violet world lashed by a flare from its red dwarf */
+.planet--flare {
+  background: radial-gradient(circle at 78% 24%,
+      #ffe9ff 0%, #e3a8ff 16%, #9b5de5 46%, #2b1150 100%);
+}
+
+.planet--flare::after {
+  top: -38%;
+  left: auto;
+  right: -38%;
+  width: 76%;
+  height: 76%;
+  background: none;
+  border: 2px solid transparent;
+  border-top-color: rgba(255, 200, 255, 0.75);
+  border-right-color: rgba(255, 170, 240, 0.45);
+  filter: drop-shadow(0 0 4px rgba(240, 160, 255, 0.9));
+  transform: rotate(10deg);
+}
+
+/* Kepler-452b: an older Earth, drier continents under thin cloud */
+.planet--earthlike {
+  background:
+    radial-gradient(ellipse 38% 8% at 50% 30%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(ellipse 26% 20% at 34% 48%, #7f9a4a 0 60%, transparent 64%),
+    radial-gradient(ellipse 18% 24% at 66% 58%, #b59a5c 0 60%, transparent 64%),
+    radial-gradient(ellipse 14% 10% at 44% 74%, #6f8f3e 0 60%, transparent 64%),
+    radial-gradient(circle at 28% 72%, #9fd6f2 0%, #2f7fb8 45%, #0b2848 100%);
+}
+
+/* WASP-76b: molten dayside, dark nightside where iron falls as rain */
+.planet--split {
+  background:
+    radial-gradient(circle at 74% 66%, rgba(210, 215, 235, 0.85) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 48%, rgba(210, 215, 235, 0.7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 64% 82%, rgba(210, 215, 235, 0.7) 0 1.5px, transparent 2.5px),
+    linear-gradient(120deg, #fff0b0 0%, #ffae4a 22%, #e2501f 44%, #3a0f0a 54%, #120606 100%);
+}
+
+/* 55 Cancri e: dark crust split by glowing lava */
+.planet--lava {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23ffb04a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 40L26 46L38 34L52 44L66 36L92 46M26 46L30 66L46 74L60 66L74 80M52 44L58 58L60 66M38 34L34 14M66 36L72 18M30 66L14 72M74 80L88 64'/%3E%3C/svg%3E") center / 100% 100%,
+    radial-gradient(circle at 28% 72%, #6a2a14 0%, #2a0d06 55%, #0d0302 100%);
+}
+
+.planet--lava,
+.planet--lava:hover {
+  box-shadow:
+    0 0 8px rgba(255, 110, 40, 0.8),
+    0 0 22px rgba(255, 80, 20, 0.35);
 }
 
 @media (max-width: 640px) {

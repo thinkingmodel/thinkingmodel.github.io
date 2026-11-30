@@ -13,8 +13,8 @@ layout: default
     <!-- ── FLOATING PLANETS ── -->
     <div class="hp-planets" id="homepagePlanets" aria-hidden="true">
 
-      {% assign featured_tags = "artificial intelligence,machine learning,astrophysics,cosmology,philosophy,paradox,psychology,creativity,book" | split: "," %}
-      {% assign hp_tag_colors = "artificial intelligence:#a78bfa,machine learning:#a78bfa,astrophysics:#2dd4bf,cosmology:#2dd4bf,philosophy:#fbbf24,paradox:#fbbf24,psychology:#fb923c,creativity:#f472b6,book:#f472b6" | split: "," %}
+      {% assign featured_tags = "artificial intelligence,machine learning,astrophysics,cosmology,philosophy,paradox,psychology,creativity,book,history" | split: "," %}
+      {% assign hp_tag_colors = "artificial intelligence:#a78bfa,machine learning:#a78bfa,astrophysics:#2dd4bf,cosmology:#2dd4bf,philosophy:#fbbf24,paradox:#fbbf24,psychology:#fb923c,creativity:#f472b6,book:#f472b6,history:#d6a36a" | split: "," %}
 
       {% for tag in site.tags %}
       {% assign hp_tag_name  = tag[0] %}
@@ -34,6 +34,7 @@ layout: default
          href="./tag.html?tag={{ hp_tag_name | url_encode }}"
          style="--pc: {{ hp_color }}; --spin-dur: {{ hp_spin }}s;"
          data-count="{{ hp_sz }}" data-name="{{ hp_tag_name }}" data-type="tag">
+        {% include planet-icon.html tag=hp_clean_tag %}
         <span class="solar-planet-label">{{ hp_display }}</span>
       </a>
       {% endfor %}
@@ -45,28 +46,28 @@ layout: default
       </div>
 
       <!-- Decorative exoplanets -->
-      <div class="solar-planet solar-planet--deco" style="--pc:#7eb8e0;--spin-dur:22s;" data-count="3" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--ocean" style="--pc:#7eb8e0;--spin-dur:22s;" data-count="3" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">Kepler-22b</div><p class="solar-deco-card__desc">Super-Earth in the habitable zone of a Sun-like star, 600 ly away. Surface temperatures may allow liquid water.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#82c4a0;--spin-dur:18s;" data-count="2" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--eyeball" style="--pc:#82c4a0;--spin-dur:18s;" data-count="2" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">TRAPPIST-1e</div><p class="solar-deco-card__desc">One of seven rocky worlds around a cool red dwarf 40 ly away. Three planets sit in the habitable zone.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#4a9eff;--spin-dur:26s;" data-count="1" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--glass" style="--pc:#4a9eff;--spin-dur:26s;" data-count="1" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">HD 189733 b</div><p class="solar-deco-card__desc">A cobalt-blue giant where silicate glass rains sideways at 9,000 km/h. Its vivid blue is from silica clouds, not oceans.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#ff7043;--spin-dur:16s;" data-count="1" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--egg" style="--pc:#ff7043;--spin-dur:16s;" data-count="1" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">WASP-12b</div><p class="solar-deco-card__desc">A hot Jupiter so close to its star it has been tidally stretched into an egg. It will be fully consumed in ~3 million years.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#c084fc;--spin-dur:30s;" data-count="2" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--flare" style="--pc:#c084fc;--spin-dur:30s;" data-count="2" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">Proxima Centauri b</div><p class="solar-deco-card__desc">The nearest known exoplanet at 4.2 ly. Orbits in the habitable zone but endures intense stellar X-ray flares.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#fbbf24;--spin-dur:24s;" data-count="2" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--earthlike" style="--pc:#9ccf7a;--spin-dur:24s;" data-count="2" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">Kepler-452b</div><p class="solar-deco-card__desc">Earth's older cousin — 1,400 ly away, orbiting a Sun-like star 1.6 billion years older than ours.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#e57373;--spin-dur:20s;" data-count="1" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--split" style="--pc:#ff8a50;--spin-dur:20s;" data-count="1" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">WASP-76b</div><p class="solar-deco-card__desc">On this ultra-hot Jupiter, iron vaporises on the dayside and condenses to rain as liquid metal on the cooler nightside.</p></div>
       </div>
-      <div class="solar-planet solar-planet--deco" style="--pc:#ff8a65;--spin-dur:14s;" data-count="1" data-type="deco">
+      <div class="solar-planet solar-planet--deco planet--lava" style="--pc:#ff6a2a;--spin-dur:14s;" data-count="1" data-type="deco">
         <div class="solar-deco-card"><div class="solar-deco-card__name">55 Cancri e</div><p class="solar-deco-card__desc">A lava world twice Earth's diameter, 41 ly away. Completes an orbit in just 18 hours — its surface is molten rock.</p></div>
       </div>
 
