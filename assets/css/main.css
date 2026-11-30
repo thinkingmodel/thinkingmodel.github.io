@@ -5553,17 +5553,37 @@ tweet a {
   animation-play-state: paused;
 }
 
-/* ── Exoplanet surfaces, one per world's defining trait ── */
-.planet--ocean::after,
-.planet--eyeball::after,
-.planet--earthlike::after,
-.planet--split::after,
-.planet--lava::after {
-  display: none;
+/* ── Exoplanet surfaces, one per world's defining trait ──
+   Kept plain on the page; the surface, emblem and extras fade in on hover or tap. */
+.planet-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.planet-icon,
+.planet--egg::after,
+.planet--flare::after {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.solar-planet:hover .planet-surface,
+.solar-planet--active .planet-surface,
+.solar-planet:hover .planet-icon,
+.solar-planet--active .planet-icon,
+.planet--egg:hover::after,
+.planet--egg.solar-planet--active::after,
+.planet--flare:hover::after,
+.planet--flare.solar-planet--active::after {
+  opacity: 1;
 }
 
 /* Kepler-22b: a possible ocean world under swirling cloud */
-.planet--ocean {
+.planet--ocean .planet-surface {
   background:
     radial-gradient(ellipse 42% 10% at 42% 34%, rgba(255, 255, 255, 0.5), transparent),
     radial-gradient(ellipse 36% 9% at 60% 60%, rgba(255, 255, 255, 0.4), transparent),
@@ -5572,14 +5592,14 @@ tweet a {
 }
 
 /* TRAPPIST-1e: tidally locked "eyeball", a sunward sea ringed by ice and a frozen night */
-.planet--eyeball {
+.planet--eyeball .planet-surface {
   background: radial-gradient(circle at 36% 62%,
       #3fb3a0 0%, #2f8f86 13%, #e9f4f2 21%, #b9cfd8 36%,
       #6f7f95 54%, #26303f 74%, #0c1018 100%);
 }
 
 /* HD 189733 b: cobalt giant with sideways streaks of glass rain */
-.planet--glass {
+.planet--glass .planet-surface {
   background:
     repeating-linear-gradient(-14deg,
       transparent 0 4px, rgba(210, 235, 255, 0.28) 4px 5px),
@@ -5589,6 +5609,9 @@ tweet a {
 /* WASP-12b: stretched into an egg, shedding a tail of gas toward its star */
 .planet--egg {
   animation: none;
+}
+
+.planet--egg .planet-surface {
   background: radial-gradient(ellipse at 78% 50%,
       #fff1c4 0%, #ff9a4a 30%, #c23a1c 70%, #4a0e08 100%);
 }
@@ -5609,7 +5632,7 @@ tweet a {
 }
 
 /* Proxima Centauri b: violet world lashed by a flare from its red dwarf */
-.planet--flare {
+.planet--flare .planet-surface {
   background: radial-gradient(circle at 78% 24%,
       #ffe9ff 0%, #e3a8ff 16%, #9b5de5 46%, #2b1150 100%);
 }
@@ -5629,7 +5652,7 @@ tweet a {
 }
 
 /* Kepler-452b: an older Earth, drier continents under thin cloud */
-.planet--earthlike {
+.planet--earthlike .planet-surface {
   background:
     radial-gradient(ellipse 38% 8% at 50% 30%, rgba(255, 255, 255, 0.45), transparent),
     radial-gradient(ellipse 26% 20% at 34% 48%, #7f9a4a 0 60%, transparent 64%),
@@ -5639,7 +5662,7 @@ tweet a {
 }
 
 /* WASP-76b: molten dayside, dark nightside where iron falls as rain */
-.planet--split {
+.planet--split .planet-surface {
   background:
     radial-gradient(circle at 74% 66%, rgba(210, 215, 235, 0.85) 0 2px, transparent 3px),
     radial-gradient(circle at 84% 48%, rgba(210, 215, 235, 0.7) 0 1.5px, transparent 2.5px),
@@ -5648,14 +5671,14 @@ tweet a {
 }
 
 /* 55 Cancri e: dark crust split by glowing lava */
-.planet--lava {
+.planet--lava .planet-surface {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23ffb04a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 40L26 46L38 34L52 44L66 36L92 46M26 46L30 66L46 74L60 66L74 80M52 44L58 58L60 66M38 34L34 14M66 36L72 18M30 66L14 72M74 80L88 64'/%3E%3C/svg%3E") center / 100% 100%,
     radial-gradient(circle at 28% 72%, #6a2a14 0%, #2a0d06 55%, #0d0302 100%);
 }
 
-.planet--lava,
-.planet--lava:hover {
+.planet--lava:hover,
+.planet--lava.solar-planet--active {
   box-shadow:
     0 0 8px rgba(255, 110, 40, 0.8),
     0 0 22px rgba(255, 80, 20, 0.35);
