@@ -5443,6 +5443,83 @@ tweet a {
   opacity: 0; /* JS fades in */
 }
 
+/* ── Saturn: tilted ring, back half behind the disc, front half over it ── */
+.solar-planet--saturn,
+.solar-planet--saturn:hover {
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.saturn-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.28) 0%, transparent 45%),
+    linear-gradient(170deg,
+      #f3dfb0 0%, #e3c48a 18%, #c9a066 26%, #e8cf9c 34%,
+      #d4ad72 46%, #b98d55 54%, #e0c08a 64%, #c49a62 76%, #8a6a40 100%);
+  box-shadow:
+    inset -6px -4px 12px rgba(0, 0, 0, 0.45),
+    0 0 10px color-mix(in srgb, var(--pc) 55%, transparent),
+    0 0 30px color-mix(in srgb, var(--pc) 20%, transparent);
+  transition: box-shadow 0.3s ease;
+}
+
+.solar-planet--saturn:hover .saturn-body,
+.solar-planet--saturn.solar-planet--active .saturn-body {
+  box-shadow:
+    inset -6px -4px 12px rgba(0, 0, 0, 0.45),
+    0 0 14px color-mix(in srgb, var(--pc) 90%, transparent),
+    0 0 45px color-mix(in srgb, var(--pc) 40%, transparent);
+}
+
+/* Both ring halves share geometry; mask picks the half */
+.solar-planet--saturn::before,
+.solar-planet--saturn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  width: 205%;
+  height: 52%;
+  border-radius: 50%;
+  filter: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  background: radial-gradient(ellipse closest-side,
+      transparent 0%, transparent 54%,
+      rgba(150, 120, 80, 0.55) 56%,
+      rgba(236, 214, 168, 0.95) 63%,
+      rgba(200, 170, 120, 0.85) 72%,
+      rgba(20, 15, 10, 0.3) 75%,
+      rgba(222, 196, 146, 0.8) 78%,
+      rgba(180, 150, 105, 0.5) 92%,
+      transparent 100%);
+}
+
+/* Back half (upper arc) sits behind the disc */
+.solar-planet--saturn::before {
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 50%);
+          mask-image: linear-gradient(to bottom, #000 50%, transparent 50%);
+}
+
+/* Front half (lower arc) crosses over the disc */
+.solar-planet--saturn::after {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 50%);
+          mask-image: linear-gradient(to bottom, transparent 50%, #000 50%);
+}
+
+.solar-planet--saturn .solar-deco-card {
+  z-index: 60;
+}
+
 @media (max-width: 640px) {
   .solar-deco-card {
     width: 180px;
