@@ -1,0 +1,280 @@
+---
+layout: menu-page
+title: Meet Abhinav
+permalink: /meet.html
+wrapper_class: wrapper--story
+extra_css: /assets/css/meet.css
+description: An interactive story of how curiosity led from engineering and the stars to AI research.
+---
+{%- comment -%}
+  The Meet Abhinav story, told in a 9:16 frame. Content comes from
+  _data/story.yml and all motion from assets/js/meet.js. Each chapter is a tall
+  section whose stage stays pinned while its shots and beats play out, so scroll
+  position alone decides what is on screen: forward, backward or after a jump.
+
+  All words live inside .frame so one markup serves both layouts: on a phone
+  they overlay the frame, on a laptop CSS sets them beside it.
+{%- endcomment -%}
+{%- assign story = site.data.story -%}
+{%- assign img_base = '/assets/img/mascot/' | relative_url -%}
+<div class="meet" id="meet" data-quips-young="{{ story.quips.young | jsonify | escape }}" data-quips-present="{{ story.quips.present | jsonify | escape }}">
+
+  {%- for ch in story.chapters %}
+  {%- assign ch_index = forloop.index0 %}
+  <section class="ch" id="{{ ch.id }}" data-index="{{ ch_index }}" data-title="{{ ch.kicker }}" data-fx="{{ ch.fx }}"
+           style="--len: {{ ch.length }}; --accent: {{ ch.accent }};" aria-labelledby="{{ ch.id }}-title">
+    <div class="ch-stage">
+
+      {%- comment -%} Blurred copy of the current shot fills the screen around the frame {%- endcomment -%}
+      <div class="ambient" aria-hidden="true">
+        {%- for s in ch.shots %}
+        <div class="ambient__layer{% if s.photo %} ambient__layer--photo{% endif %}" data-shot="{{ forloop.index0 }}"{% if s.photo %} style="background-image: url('{{ img_base }}{{ s.photo }}.webp');"{% endif %}></div>
+        {%- endfor %}
+      </div>
+
+      <div class="frame">
+        <div class="frame-media" aria-hidden="true">
+
+          {%- for s in ch.shots %}
+          <div class="shot{% if s.photo %} shot--photo{% else %} shot--set set--{{ s.backdrop }}{% endif %}" data-shot="{{ forloop.index0 }}" data-at="{{ s.at }}"
+               {% if s.photo %}data-from="{{ s.from | default: '50% 50%' }}" data-to="{{ s.to | default: '50% 50%' }}" data-zoom="{{ s.zoom | default: 1.08 }}"{% endif %}>
+            {%- if s.photo %}
+            <img class="shot__img" src="{{ img_base }}{{ s.photo }}.webp" alt="" decoding="async"
+                 {% if ch_index > 1 %}loading="lazy"{% endif %} style="object-position: {{ s.from | default: '50% 50%' }};">
+            {%- else %}
+            <div class="set__sky"></div>
+            <div class="set__stars"></div>
+            {%- case s.backdrop -%}
+            {%- when "cosmic" %}
+            <div class="set__nebula"></div>
+            <div class="set__planet"><span></span></div>
+            {%- when "blueprint" %}
+            <div class="set__grid"></div>
+            <svg class="fx-gear" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="draw" pathLength="1" cx="300" cy="230" r="150"/>
+              <circle class="draw" pathLength="1" cx="300" cy="230" r="58"/>
+              <path class="draw" pathLength="1" d="M300 80V44M300 416V380M150 230H114M486 230H450M194 124L168 98M406 336l26 26M194 336l-26 26M406 124l26-26"/>
+              <path class="draw" pathLength="1" d="M40 520h140l40-50h160l40 50h140"/>
+            </svg>
+            <span class="fx-note" style="--x: 10%; --y: 20%;">F = ma</span>
+            <span class="fx-note" style="--x: 66%; --y: 14%;">V = IR</span>
+            <span class="fx-note" style="--x: 8%; --y: 52%;">&int; f(x) dx</span>
+            <span class="fx-note" style="--x: 70%; --y: 46%;">&sigma; = F / A</span>
+            {%- when "lab" %}
+            <svg class="fx-pixels" viewBox="0 0 420 420">
+              <g class="px-grid"></g>
+              <g class="conv-layers" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect class="conv" x="300" y="70" width="70" height="70" rx="4"/>
+                <rect class="conv" x="312" y="82" width="70" height="70" rx="4"/>
+                <rect class="conv" x="324" y="94" width="70" height="70" rx="4"/>
+              </g>
+              <rect class="kernel" x="40" y="60" width="60" height="60" fill="none" stroke-width="2.5"/>
+              <rect class="detect" x="40" y="60" width="244" height="190" fill="none" stroke-width="2.5" pathLength="1"/>
+              <g class="detect-label"><rect x="40" y="36" width="120" height="24" rx="3"/><text x="50" y="53">planet &middot; 0.97</text></g>
+            </svg>
+            {%- endcase %}
+            {%- endif %}
+
+            {%- for c in s.cast %}
+            <div class="actor actor--{{ c.who }}" data-who="{{ c.who }}" data-x="{{ c.x }}" data-h="{{ c.h }}" data-enter="{{ c.enter | default: 0 }}"
+                 {% if c.exit %}data-exit="{{ c.exit }}"{% endif %} data-from="{{ c.from | default: 'below' }}"
+                 {% if c.moves %}data-moves="{{ c.moves | jsonify | escape }}"{% endif %}
+                 style="--x: {{ c.x }}%; --h: {{ c.h }}%;">
+              <button type="button" class="actor__body" aria-label="Say hi to {% if c.who == 'young' %}young Abhinav{% else %}Abhinav{% endif %}">
+                <img src="{{ img_base }}{{ c.img }}.webp" alt="" decoding="async" draggable="false">
+              </button>
+            </div>
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+
+          {%- if ch.fx == "constellation" %}
+          <svg class="fx-constellation" viewBox="0 0 360 300" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path class="draw" pathLength="1" d="M40 80L100 50L150 96L205 84L250 140L228 210L170 194L150 96M250 140L300 112L340 160"/>
+            <g fill="currentColor" stroke="none">
+              <circle cx="40" cy="80" r="2.6"/><circle cx="100" cy="50" r="3"/><circle cx="150" cy="96" r="3.4"/><circle cx="205" cy="84" r="2.6"/>
+              <circle cx="250" cy="140" r="3.8"/><circle cx="228" cy="210" r="2.6"/><circle cx="170" cy="194" r="3"/><circle cx="300" cy="112" r="2.6"/><circle cx="340" cy="160" r="3"/>
+            </g>
+          </svg>
+          {%- endif %}
+          {%- if ch.fx == "hud" %}
+          <div class="hud">
+            <div class="hud__toast">
+              <span class="hud__toast-k">Side quest unlocked</span>
+              <span class="hud__toast-t">The PlayStation Years</span>
+            </div>
+            <div class="hud__wanted" aria-hidden="true">
+              {%- for n in (1..5) %}<span class="hud__star"><span class="hud__star-on">&#9733;</span>&#9733;</span>{%- endfor %}
+            </div>
+            <div class="hud__passed">
+              <span class="hud__passed-t">Mission passed!</span>
+              <span class="hud__passed-s">Respect +</span>
+            </div>
+          </div>
+          {%- endif %}
+          {%- if ch.fx == "cinema" %}
+          <div class="cine">
+            <div class="cine__flicker"></div>
+            <div class="cine__bar cine__bar--top"></div>
+            <div class="cine__bar cine__bar--bot"></div>
+            <div class="cine__leader">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="88" stroke-width="2"/>
+                <circle cx="100" cy="100" r="70" stroke-width="1.2"/>
+                <path d="M100 0V200M0 100H200" stroke-width="1"/>
+                <path class="cine__sweep" d="M100 100L100 12A88 88 0 0 1 188 100Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="cine__num">3</span>
+            </div>
+          </div>
+          {%- endif %}
+          {%- if ch.fx == "rewind" %}
+          <div class="rewind">
+            <div class="rewind__bars"></div>
+            <div class="rewind__label"><span class="rewind__glyph">&#9664;&#9664;</span> Rewind</div>
+          </div>
+          {%- endif %}
+
+          <div class="frame-shade"></div>
+          <div class="frame-grain"></div>
+        </div>
+
+        <div class="frame-ui">
+          <div class="story-bars" role="group" aria-label="Chapters">
+            {%- for c2 in story.chapters %}
+            <button type="button" class="story-bar" data-goto="{{ forloop.index0 }}" aria-label="{{ c2.kicker }}"><span></span></button>
+            {%- endfor %}
+          </div>
+
+          <div class="ch-text">
+            <header class="ch-head">
+              <p class="ch-kicker">{% if ch.num %}<span class="ch-num">{{ ch.num }}</span>{% endif %}{{ ch.kicker }}</p>
+              {%- if forloop.first %}
+              <h1 class="ch-title ch-title--hero" id="{{ ch.id }}-title">{{ ch.title }}</h1>
+              {%- else %}
+              <h2 class="ch-title" id="{{ ch.id }}-title">{{ ch.title }}</h2>
+              {%- endif %}
+            </header>
+
+            <div class="ch-body">
+              <div class="beat-stack">
+                {%- for b in ch.beats %}{%- if b.slot == "narr" %}
+                <div class="beat narr-line{% if b.face %} has-face{% endif %}" data-slot="narr" data-at="{{ b.at }}">
+                  {%- if b.face %}<img class="react" src="{{ '/assets/img/mascot/faces/' | append: b.face | append: '.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy">{% endif %}
+                  <p class="narr">{{ b.text }}</p>
+                </div>
+                {%- endif %}{%- endfor %}
+              </div>
+
+              {%- case ch.id -%}
+              {%- when "prologue" %}
+              <p class="scroll-hint beat" data-slot="hint" data-at="0" data-until="0.06"><span>Playing. Scroll anytime to take the wheel</span></p>
+              {%- when "astromate" %}
+              <div class="astro-count beat" data-slot="count" data-at="0.42">
+                <span class="astro-count__num" data-target="85000">0</span><span class="astro-count__plus">+</span>
+                <span class="astro-count__label">followers at its peak &middot; <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">@{{ site.instagram }}</a></span>
+              </div>
+              {%- when "research" %}
+              <div class="obsessions beat" data-slot="chips" data-at="0.74">
+                <p class="obsessions__lead">The questions that keep him up at night</p>
+                <ol class="obsessions__list">
+                  {%- for it in ch.questions %}
+                  <li style="--i: {{ forloop.index0 }}"><span class="obsessions__q">{{ it.q }}</span><span class="obsessions__tag">{{ it.tag }}</span></li>
+                  {%- endfor %}
+                </ol>
+              </div>
+              {%- when "beyond" %}
+              <div class="facet-tabs" role="tablist" aria-label="Beyond research">
+                {%- for b in ch.beats %}{%- if b.slot == "facet" %}
+                <button type="button" class="facet-tab" role="tab" data-facet="{{ b.key }}" data-goto-at="{{ b.at }}" hidden>{{ b.title }}</button>
+                {%- endif %}{%- endfor %}
+                <span class="facet-more" aria-hidden="true"></span>
+              </div>
+              <div class="beat-stack facet-stack">
+                {%- for b in ch.beats %}{%- if b.slot == "facet" %}
+                <div class="beat facet" data-slot="facet" data-at="{{ b.at }}" data-facet="{{ b.key }}">
+                  <h3 class="facet__title">{%- if b.face %}<img class="react react--sm" src="{{ '/assets/img/mascot/faces/' | append: b.face | append: '.webp' | relative_url }}" alt="" width="96" height="96" loading="lazy">{% endif %}{{ b.title }}</h3>
+                  <p class="facet__text">{{ b.text }}</p>
+                  {%- if b.done or b.next %}
+                  <ul class="stamps" aria-label="Countries">
+                    {%- assign nd = b.done | size %}
+                    {%- for c in b.done %}<li class="stamp" style="--i: {{ forloop.index0 }}"><img class="stamp__flag" src="{{ '/assets/img/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="" width="36" height="24"><span class="stamp__name">{{ c.name }}</span></li>{%- endfor %}
+                    {%- for c in b.next %}<li class="stamp stamp--next" style="--i: {{ forloop.index0 | plus: nd }}"><img class="stamp__flag" src="{{ '/assets/img/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="" width="36" height="24"><span class="stamp__name">{{ c.name }}</span><span class="stamp__state">Next</span></li>{%- endfor %}
+                  </ul>
+                  {%- endif %}
+                  {%- if b.link %}<a class="facet__link" href="{{ b.link | relative_url }}">{{ b.link_text }} &rarr;</a>{% endif %}
+                </div>
+                {%- endif %}{%- endfor %}
+              </div>
+              {%- when "cinema" %}
+              <p class="cine-link beat" data-slot="cine" data-at="0.56">
+                <a class="story-btn story-btn--ghost" href="{{ '/cinema.html' | relative_url }}">Browse His Film Shelf &rarr;</a>
+              </p>
+              {%- when "today" %}
+              <p class="finale-head beat" data-slot="end-h" data-at="0.62">From the stars to AI.<br>One question at a time.</p>
+              <div class="finale-close beat" data-slot="end-c" data-at="0.74">
+                <p class="finale-close__line">Roll credits? Not yet. This one is still filming.</p>
+                <div class="finale-close__links">
+                  <a class="story-btn" href="{{ '/research.html' | relative_url }}">See The Research</a>
+                  <a class="story-btn story-btn--ghost" href="{{ '/' | relative_url }}">Read The Essays</a>
+                  <button type="button" class="story-btn story-btn--ghost" data-goto="0">Replay</button>
+                </div>
+              </div>
+              {%- endcase %}
+            </div>
+          </div>
+
+          <div class="bubbles">
+            {%- for b in ch.beats %}{%- if b.who and b.text %}
+            <p class="bubble beat bubble--{{ b.who }}{% if b.face %} has-face{% endif %}" data-slot="{{ b.who }}" data-at="{{ b.at }}"{% if b.until %} data-until="{{ b.until }}"{% endif %}>
+              {%- if b.face %}<img class="bubble__face" src="{{ '/assets/img/mascot/faces/' | append: b.face | append: '.webp' | relative_url }}" alt="" width="96" height="96" loading="lazy">{% endif %}
+              <span class="bubble__who">{% if b.who == "young" %}Young Abhinav{% else %}Abhinav{% endif %}</span>{{ b.text }}
+            </p>
+            {%- endif %}{%- endfor %}
+            <p class="bubble bubble--quip" aria-live="polite"><span class="bubble__who"></span><span class="bubble__text"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endfor %}
+
+  {%- comment -%} ── Persistent journey timeline ── {%- endcomment -%}
+  <button type="button" class="play-btn play-fab" aria-pressed="true" aria-label="Pause the story">
+    <svg class="play-btn__pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+    <svg class="play-btn__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+  </button>
+
+  <nav class="journey" aria-label="Story chapters">
+    <span class="journey__intro">
+      <span class="journey__label">Abhinav's journey</span>
+      <span class="journey__now" aria-hidden="true"></span>
+    </span>
+    <button type="button" class="play-btn journey__play" aria-pressed="true" aria-label="Pause the story">
+      <svg class="play-btn__pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+      <svg class="play-btn__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+    <button type="button" class="journey__step" data-step="-1" aria-label="Previous chapter">&larr;</button>
+    <div class="journey__track" title="Drag, click or scroll" style="--n: {{ story.chapters.size }};">
+      <div class="journey__line"><div class="journey__fill"></div></div>
+      {%- for ch in story.chapters %}
+      <button type="button" class="journey__mark" data-goto="{{ forloop.index0 }}" style="--pos: {{ forloop.index0 }};"
+              aria-label="{{ ch.kicker }}">
+        <span class="journey__num">{% if ch.num %}{{ ch.num }}{% elsif ch.mark %}{{ ch.mark }}{% else %}&#9675;{% endif %}</span>
+        <span class="journey__name">{{ ch.nav }}</span>
+      </button>
+      {%- endfor %}
+    </div>
+    <button type="button" class="journey__step" data-step="1" aria-label="Next chapter">&rarr;</button>
+    <button type="button" class="journey__motion" aria-pressed="false" title="Pause motion">
+      <span class="journey__motion-on">Pause motion</span><span class="journey__motion-off">Resume motion</span>
+    </button>
+  </nav>
+  <div class="warp" aria-hidden="true"></div>
+  <p class="sr-only" id="meet-live" aria-live="polite"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+<script src="{{ '/assets/js/meet.js' | relative_url }}" defer></script>

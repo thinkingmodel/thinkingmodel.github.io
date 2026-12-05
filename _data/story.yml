@@ -1,0 +1,242 @@
+# The "Meet Abhinav" story on /meet.html: a 9:16 vertical story.
+#
+# Content only: meet.html renders it and assets/js/meet.js animates it, so text,
+# timing and shots change here without touching either.
+#
+# ── Chapters ────────────────────────────────────────────────────────────────
+# Each chapter is one tall scroll section with a pinned 9:16 frame.
+#   length  how long the chapter lasts, in viewport heights x 100 (300 = 3 screens)
+#   fx      optional drawn effect layered into the frame (rewind, blueprint,
+#           constellation, pixels, cinema, hud)
+#
+# ── Shots ───────────────────────────────────────────────────────────────────
+# What the frame shows. A shot cuts in when chapter progress reaches `at`.
+#   photo      a scene image (assets/img/mascot/<photo>.webp) shown full-bleed.
+#              `from` and `to` are object-positions the camera pans between,
+#              `zoom` how far it pushes in over the shot (1.0 = no push).
+#   backdrop   instead of a photo: a drawn set (cosmic, blueprint, lab) with
+#              `cast` standing on it. Each cast member is a cut-out
+#              (assets/img/mascot/<img>.webp) with x (centre, % of frame width),
+#              h (height, % of frame), when it walks on, and optional moves.
+#
+# ── Beats ───────────────────────────────────────────────────────────────────
+# A beat switches on when progress reaches `at` (0 to 1) and off again when you
+# scroll back past it, so the story rewinds exactly.
+#   slot: narr   narration, one short line at a time (aim for under 8 words)
+#   face         an expression sticker that pops in beside a narration line,
+#                facet title or present-day bubble
+#                (assets/img/mascot/faces/<face>.webp: confident, thinking,
+#                laughing, ok, surprised, skeptical, adoring, sleepy, excited,
+#                facepalm, inspired, amazed, meditating, praying, mischievous,
+#                affectionate)
+#   slot: facet  a "Beyond the Researcher" panel (chapter 05)
+#   who + text   a line of dialogue; `until` hides it early
+
+quips:
+  young:
+    - "Hey! That tickles."
+    - "Keep scrolling. It gets good."
+    - "Don't tell anyone. I never finished that assignment."
+  present:
+    - "Yes, I really did grow up to be this guy."
+    - "Ask me about causal inference. Actually, maybe don't."
+    - "Curiosity is a full-time job. It pays in questions."
+    - "Give me a scrambled cube and two minutes."
+    - "Not now, I'm mid-movie. Okay fine, what's up?"
+    - "Ask me about Tokyo. Hachiko and I go way back."
+    - "I do not own a PlayStation. Please stop asking."
+
+chapters:
+  - id: prologue
+    nav: Prologue
+    kicker: Prologue
+    title: Meet Abhinav.
+    accent: "#a78bfa"
+    length: 440
+    fx: rewind
+    shots:
+      - at: 0
+        backdrop: cosmic
+        cast:
+          - { img: present-standing, who: present, x: 50, h: 86, enter: 0,
+              moves: [ { at: 0.34, x: 30, h: 74 } ] }
+          - { img: young-pointing, who: young, x: 68, h: 80, enter: 0.34, from: right }
+    beats:
+      - { at: 0.0, slot: narr, face: confident, text: "This is Abhinav." }
+      - { at: 0.12, slot: narr, face: thinking, text: "He teaches machines to think." }
+      - { at: 0.24, slot: narr, face: mischievous, text: "His favourite word? Why." }
+      - { at: 0.38, who: young, text: "Hold on. You skipped the best part." }
+      - { at: 0.6, who: young, text: "Come on. We're going back." }
+
+  - id: engineering
+    num: "01"
+    nav: Engineering
+    kicker: The Engineering Years
+    title: First, he took things apart.
+    accent: "#fbbf24"
+    length: 340
+    fx: blueprint
+    shots:
+      - at: 0
+        backdrop: blueprint
+        cast:
+          - { img: young-thinking, who: young, x: 50, h: 84, enter: 0, from: below }
+    beats:
+      - { at: 0.06, slot: narr, face: thinking, text: "First, an engineering student." }
+      - { at: 0.22, slot: narr, face: skeptical, text: "Who had to know how everything worked." }
+      - { at: 0.4, slot: narr, face: sleepy, text: "The syllabus was never big enough." }
+      - { at: 0.62, who: young, text: "Engineering was the plan. My head disagreed." }
+
+  - id: astromate
+    num: "02"
+    nav: Astromate
+    kicker: Looking Up at the Universe
+    title: Then he looked up.
+    accent: "#2dd4bf"
+    length: 460
+    fx: constellation
+    shots:
+      - { at: 0, photo: scene-stargazing, from: "34% 50%", to: "52% 40%", zoom: 1.12 }
+      - { at: 0.4, photo: scene-astromate, from: "30% 50%", to: "88% 50%", zoom: 1.06 }
+    beats:
+      - { at: 0.05, slot: narr, face: amazed, text: "Then, one clear night, he looked up." }
+      - { at: 0.16, slot: narr, face: adoring, text: "Textbooks lost. The sky won." }
+      - { at: 0.28, slot: narr, face: inspired, text: "So he built Astromate." }
+      - { at: 0.42, slot: narr, face: excited, text: "And people started looking up with him." }
+      - { at: 0.8, who: young, text: "Turns out I wasn't the only stargazer." }
+
+  - id: vision
+    num: "03"
+    nav: Computer Vision
+    kicker: An Unexpected Encounter with AI
+    title: Stars, meet pixels.
+    accent: "#f472b6"
+    length: 420
+    fx: pixels
+    shots:
+      - at: 0
+        backdrop: lab
+        cast:
+          - { img: young-pointing, who: young, x: 50, h: 52, enter: 0.02, from: below }
+      - { at: 0.46, photo: scene-vision-lab, from: "22% 50%", to: "48% 46%", zoom: 1.14 }
+    beats:
+      - { at: 0.05, slot: narr, face: surprised, text: "Then came a plot twist." }
+      - { at: 0.2, slot: narr, face: praying, text: "Someone close to him needed help with a PhD." }
+      - { at: 0.33, slot: narr, face: ok, text: "Computer Vision. He jumped in." }
+      - { at: 0.48, slot: narr, face: amazed, text: "And met machine learning." }
+      - { at: 0.6, slot: narr, face: adoring, text: "It was not a casual meeting." }
+      - { at: 0.74, who: young, text: "Wait. Machines can learn? From data?" }
+
+  - id: research
+    num: "04"
+    nav: AI Research
+    kicker: Becoming an AI Researcher
+    title: Curiosity became a career.
+    accent: "#a78bfa"
+    length: 540
+    shots:
+      - { at: 0, photo: scene-researcher, from: "18% 50%", to: "62% 44%", zoom: 1.12 }
+      - { at: 0.48, photo: scene-causal-llm, from: "18% 62%", to: "90% 30%", zoom: 1.1 }
+    beats:
+      - { at: 0.04, slot: narr, face: confident, text: "The question stuck. So he followed it." }
+      - { at: 0.16, slot: narr, face: inspired, text: "All the way into AI research." }
+      - { at: 0.28, slot: narr, face: ok, text: "Today: Research Scientist, Sony Research." }
+      - { at: 0.48, slot: narr, face: thinking, text: "His world: LLMs meet cause and effect." }
+      - { at: 0.57, slot: narr, face: skeptical, text: "LLMs know what usually comes next." }
+      - { at: 0.65, slot: narr, face: excited, text: "He wants them to know why." }
+      - { at: 0.88, who: present, face: affectionate, text: "Curiosity brought me here. It hasn't let go." }
+    questions:
+      - { q: "Can a language model tell cause from coincidence?", tag: Causal Reasoning in LLMs }
+      - { q: "What would have happened if things went differently?", tag: Counterfactual Generation }
+      - { q: "Can we trust the decisions AI makes for us?", tag: Robust and Trustworthy AI }
+
+  - id: beyond
+    num: "05"
+    nav: Beyond Research
+    kicker: Beyond the Researcher
+    title: Off the clock.
+    accent: "#fb923c"
+    length: 680
+    shots:
+      - { at: 0, photo: scene-reading, from: "50% 50%", to: "44% 42%", zoom: 1.1 }
+      - { at: 0.35, photo: scene-stargazing, from: "60% 30%", to: "40% 50%", zoom: 1.08 }
+      - { at: 0.48, photo: scene-guitar, from: "40% 50%", to: "52% 46%", zoom: 1.1 }
+      - { at: 0.61, photo: scene-puzzles, from: "62% 42%", to: "84% 58%", zoom: 1.06 }
+      - { at: 0.74, photo: scene-tokyo, from: "18% 30%", to: "78% 42%", zoom: 1.1 }
+      - { at: 0.87, photo: scene-writing, from: "56% 50%", to: "44% 44%", zoom: 1.1 }
+    beats:
+      - { at: 0.03, slot: narr, face: mischievous, text: "Nobody is only their job title." }
+      - { at: 0.12, slot: narr, face: meditating, text: "After hours? He's somewhere else." }
+      - { at: 0.22, slot: facet, key: books, face: affectionate, title: Philosophy and Literature, text: "Big questions. Good books. The odd argument with a dead philosopher.", link: /books.html, link_text: The Bookshelf }
+      - { at: 0.35, slot: facet, key: sky, face: amazed, title: Astronomy, text: "Still looking up. Some habits are for life.", link: "/tag.html?tag=astrophysics", link_text: Essays On The Cosmos }
+      - { at: 0.48, slot: facet, key: guitar, face: laughing, title: Music, text: "Learning guitar. One stubborn chord at a time." }
+      - { at: 0.61, slot: facet, key: puzzles, face: thinking, title: Chess and Cubes, text: "Find the pattern. Make the move. Same as research." }
+      # Travel flags: `done` are collected, `next` are trips still in progress. code = file in assets/img/flags
+      - { at: 0.74, slot: facet, key: travel, face: excited, title: Travel, text: "Seven flags so far. Hachiko approved. Next stop? Even he doesn't know.",
+          done: [ { code: jp, name: Japan }, { code: hu, name: Hungary }, { code: pt, name: Portugal }, { code: ca, name: Canada }, { code: sg, name: Singapore }, { code: ch, name: Switzerland }, { code: de, name: Germany } ],
+          next: [ { code: mystery, name: "???" } ] }
+      - { at: 0.87, slot: facet, key: notebook, face: inspired, title: Writing, text: "Essays, to find out what he actually thinks.", link: /, link_text: Read The Essays }
+
+  - id: sidequest
+    nav: Side Quest
+    mark: "&#9670;"
+    kicker: Side Quest
+    title: Research. Play. Travel. Repeat.
+    accent: "#ec4899"
+    length: 500
+    fx: hud
+    shots:
+      - { at: 0, photo: scene-gaming, from: "0% 40%", to: "26% 40%", zoom: 1.05 }
+      - { at: 0.46, photo: scene-gaming, from: "50% 30%", to: "84% 48%", zoom: 1.1 }
+    beats:
+      - { at: 0.12, slot: narr, face: mischievous, text: "Every story has a side quest." }
+      - { at: 0.23, slot: narr, face: excited, text: "His comes with a PlayStation controller." }
+      - { at: 0.34, slot: narr, face: ok, text: "Strictly for research, of course." }
+      - { at: 0.44, slot: narr, face: facepalm, text: "Just don't ask how many hours." }
+      - { at: 0.5, who: present, face: praying, text: "Gaming? Me? What's a PlayStation?", until: 0.59 }
+      - { at: 0.6, who: young, text: "Your save file says three hundred hours." }
+      - { at: 0.7, who: present, face: confident, text: "That was a reinforcement learning experiment." }
+
+  - id: cinema
+    nav: Intermission
+    mark: "&#9733;"
+    kicker: "Intermission · grab the popcorn"
+    title: Lights. Camera. Abhinav.
+    accent: "#f43f5e"
+    fx: cinema
+    length: 520
+    shots:
+      - { at: 0, photo: scene-cinema, from: "4% 20%", to: "96% 24%", zoom: 1.22 }
+      - { at: 0.5, photo: scene-cinema, from: "46% 70%", to: "50% 52%", zoom: 1.04 }
+    beats:
+      - { at: 0.15, slot: narr, face: adoring, text: "A confession: he's a cinephile." }
+      - { at: 0.23, slot: narr, face: confident, text: "Bond taught him composure." }
+      - { at: 0.3, slot: narr, face: meditating, text: "The Godfather taught him patience." }
+      - { at: 0.37, slot: narr, face: amazed, text: "Doctor Strange: reality has hidden rules." }
+      - { at: 0.44, slot: narr, face: thinking, text: "Nolan: time is just another variable." }
+      - { at: 0.52, slot: narr, face: inspired, text: "So every problem is a film to him." }
+      - { at: 0.59, slot: narr, face: mischievous, text: "Find the motive. Wait for the twist." }
+      - { at: 0.66, who: present, face: confident, text: "Abhinav ko samajhna mushkil hi nahin, namumkin hai.", until: 0.84 }
+      - { at: 0.76, who: young, text: "Did you just quote Don? About yourself?" }
+      - { at: 0.86, who: present, face: laughing, text: "Some lines are too good to waste." }
+
+  - id: today
+    num: "06"
+    nav: Today
+    kicker: The Story Continues
+    title: So, what's next?
+    accent: "#2dd4bf"
+    length: 400
+    shots:
+      - at: 0
+        photo: scene-finale
+        from: "50% 40%"
+        to: "50% 50%"
+        zoom: 1.14
+        cast:
+          - { img: young-pointing, who: young, x: 24, h: 50, enter: 0.18, exit: 0.6, from: left }
+    beats:
+      - { at: 0.04, slot: narr, face: adoring, text: "From the night sky to neural nets." }
+      - { at: 0.14, slot: narr, face: inspired, text: "One thing never changed: curiosity." }
+      - { at: 0.24, who: young, text: "So... what happens next?", until: 0.58 }
+      - { at: 0.4, who: present, face: laughing, text: "No idea. That's the best part.", until: 0.72 }
